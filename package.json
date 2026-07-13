@@ -1,0 +1,29 @@
+{
+  "name": "inventory-application",
+  "version": "1.0.0",
+  "description": "The Odin Project's Inventory Application Project.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "watch": "node --watch app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zakingslayerv22/inventory-application.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/zakingslayerv22/inventory-application/issues"
+  },
+  "homepage": "https://github.com/zakingslayerv22/inventory-application#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "pg": "^8.22.0"
+  }
+}
