@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<title><%= pageTitle %></title>
+
+<body>
+    <h2><%= pageTitle %></h2>
+    <div class="genres-container">
+        <% if (locals.genres){ %>
+        <% genres.forEach((genre) => { %>
+        <div class="genre-card">
+            <a href="/genres/<%= genre.id %>">
+                <p><strong><%= genre.name %></strong></p>
+                <p><%= genre.description %></p>
+
+            </a>
+        </div>
+        <% }) %>
+        <% } else {%>
+        <p>No genres add yet. Add a new genre.</p>
+        <% } %>
+    </div>
+
+</body>
+
+</html>
