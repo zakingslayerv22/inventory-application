@@ -8,10 +8,25 @@ app.set("view engine", "ejs");
 
 const genresRouter = require("./routes/genresRouter");
 
+const NotFoundError = require("./errors/NotFoundError");
+
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/genres", genresRouter);
+
+app.use((req, res, next) => {
+  next(new NotFoundError("Not all those who wander are lost!"));
+});
+
+app.use((err, req, res, next) => {
+  const statusCode = err.statusCode || 500;
+
+  res.status(statusCode).render("404", {
+    pageTitle: statusCode === 404 ? "404 - Not Found" : "500 - Server Error",
+    errorMessage: err.message || "An unexpected error occured.",
+  });
+});
 
 const PORT = process.env.PORT || 3000;
 
