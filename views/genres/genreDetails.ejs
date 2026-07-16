@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<title><%= pageTitle %></title>
+
+<body>
+    <h2><%= genre.name %> (<%= locals.games ? games.length : 0 %>)</h2>
+    <div class="genres-container">
+        <div class="genre-card">
+            <p><%= genre.description %></p>
+            <hr>
+            <%- include('../partials/gameList.ejs') %>
+        </div>
+    </div>
+
+</body>
+
+</html>
