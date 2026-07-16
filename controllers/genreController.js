@@ -14,7 +14,7 @@ const displayGenreWithGames = async (req, res, next) => {
   }
   const games = await db.getGamesByGenreId(id);
 
-  res.render("genres/genre", { pageTitle: genre.name, genre, games });
+  res.render("genres/genreDetails", { pageTitle: genre.name, genre, games });
 };
 
 module.exports = {
