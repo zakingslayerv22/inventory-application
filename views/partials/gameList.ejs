@@ -1,0 +1,16 @@
+<% if (locals.games){ %>
+<% games.forEach((game) => { %>
+<div class="games-container">
+    <div class="game-card">
+        <a href="/games/<%= game.id %>">
+            <p><strong><%= game.title %></strong></p>
+            <p><%= game.developer %></p>
+            <p><%= game.price %></p>
+            <p><%= game.quantity %></p>
+        </a>
+    </div>
+</div>
+<% }) %>
+<% } else {%>
+<p>No games added yet. Add a new game.</p>
+<% } %>
