@@ -3,8 +3,8 @@
 <title><%= pageTitle %></title>
 
 <body>
-    <% if (itemType === "Genre") {%>
-    <form method="POST" action="/genres/<%= formAction === "update" ? `${data.id}/update` : `create` %>">
+    <% if (itemType === "genre") {%>
+    <form method="POST" action="<%= formActionSubmit %>">
         <header class="form-header">
             <h3><%= pageTitle %></h3>
         </header>

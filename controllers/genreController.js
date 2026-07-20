@@ -30,9 +30,9 @@ const showForm = async (req, res, next) => {
     next(new NotFoundError("Genre does not exist. Yet."));
   }
   res.render("partials/form", {
-    pageTitle: "Update Genre",
-    itemType: "Genre",
-    formAction: "update",
+    pageTitle: "Edit Genre",
+    itemType: "genre",
+    formActionSubmit: `/genres/${genre.id}/update`,
     data: genre,
   });
 };
