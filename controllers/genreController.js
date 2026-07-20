@@ -1,7 +1,7 @@
 const db = require("../db/genresQueries");
 const NotFoundError = require("../errors/NotFoundError");
 
-const displayGenres = async (req, res) => {
+const displayGenresGet = async (req, res) => {
   const genres = await db.getAllGenres();
   res.render("genres/index", { genres, pageTitle: "All Genres" });
 };
@@ -13,7 +13,7 @@ const getGenreWithGames = async (id) => {
   };
 };
 
-const displayGenreWithGames = async (req, res, next) => {
+const displayGenreWithGamesGet = async (req, res, next) => {
   const { id } = req.params;
   const { genre, games } = await getGenreWithGames(id);
   if (!genre) {
@@ -23,7 +23,7 @@ const displayGenreWithGames = async (req, res, next) => {
   res.render("genres/genreDetails", { pageTitle: genre.name, genre, games });
 };
 
-const showForm = async (req, res, next) => {
+const showFormGet = async (req, res, next) => {
   const { id } = req.params;
   const genre = await db.getGenreById(id);
   if (!genre) {
@@ -52,8 +52,8 @@ const updateGenrePost = async (req, res, next) => {
 };
 
 module.exports = {
-  displayGenres,
-  displayGenreWithGames,
-  showForm,
+  displayGenresGet,
+  displayGenreWithGamesGet,
+  showFormGet,
   updateGenrePost,
 };
