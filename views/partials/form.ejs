@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<title><%= pageTitle %></title>
+
+<body>
+    <% if (itemType === "Genre") {%>
+    <form method="POST" action="/genres/<%= formAction === "update" ? `${data.id}/update` : `create` %>">
+        <header class="form-header">
+            <h3><%= pageTitle %></h3>
+        </header>
+        <label for="author">Name
+            <input type="text" id="name" name="name" value="<%= data ? data.name : ''  %>" required>
+        </label>
+        <label for="description">Description
+            <textarea name="description" id="description" required><%= data ? data.description : ''  %></textarea>
+        </label>
+        <button>Update</button>
+    </form>
+    <% } %>
+</body>
+
+</html>
