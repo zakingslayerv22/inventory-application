@@ -23,7 +23,22 @@ const displayGenreWithGames = async (req, res, next) => {
   res.render("genres/genreDetails", { pageTitle: genre.name, genre, games });
 };
 
+const showForm = async (req, res, next) => {
+  const { id } = req.params;
+  const genre = await db.getGenreById(id);
+  if (!genre) {
+    next(new NotFoundError("Genre does not exist. Yet."));
+  }
+  res.render("partials/form", {
+    pageTitle: "Update Genre",
+    itemType: "Genre",
+    formAction: "update",
+    data: genre,
+  });
+};
+
 module.exports = {
   displayGenres,
   displayGenreWithGames,
+  showForm,
 };
