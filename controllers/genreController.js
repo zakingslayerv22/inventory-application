@@ -52,9 +52,29 @@ const updateGenrePost = async (req, res, next) => {
   res.redirect(`/genres/${id}`);
 };
 
+const createGenreGet = (req, res) => {
+  res.render("partials/form", {
+    pageTitle: "Create Genre",
+    itemType: "genre",
+    action: "Create",
+    formActionSubmit: `/genres`,
+    data: {},
+  });
+};
+
+const createGenrePost = async (req, res) => {
+  const { name, description } = req.body;
+
+  const newGenre = await db.createGenre({ name, description });
+
+  res.redirect(`/genres/${newGenre.id}`);
+};
+
 module.exports = {
   displayGenresGet,
   displayGenreWithGamesGet,
   showFormGet,
   updateGenrePost,
+  createGenreGet,
+  createGenrePost,
 };
