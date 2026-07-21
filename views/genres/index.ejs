@@ -5,6 +5,7 @@
 <body>
     <h2><%= pageTitle %></h2>
     <div class="genres-container">
+        <a href="/genres/new" class="btn">Create Genre</a>
         <% if (locals.genres){ %>
         <% genres.forEach((genre) => { %>
         <div class="genre-card">
