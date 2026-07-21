@@ -17,7 +17,7 @@ const displayGenreWithGamesGet = async (req, res, next) => {
   const { id } = req.params;
   const { genre, games } = await getGenreWithGames(id);
   if (!genre) {
-    next(new NotFoundError("Genre does not exist. Yet."));
+    return next(new NotFoundError("Genre does not exist. Yet."));
   }
 
   res.render("genres/genreDetails", { pageTitle: genre.name, genre, games });
@@ -27,11 +27,12 @@ const showFormGet = async (req, res, next) => {
   const { id } = req.params;
   const genre = await db.getGenreById(id);
   if (!genre) {
-    next(new NotFoundError("Genre does not exist. Yet."));
+    return next(new NotFoundError("Genre does not exist. Yet."));
   }
   res.render("partials/form", {
     pageTitle: "Edit Genre",
     itemType: "genre",
+    action: "Update",
     formActionSubmit: `/genres/${genre.id}/update`,
     data: genre,
   });
