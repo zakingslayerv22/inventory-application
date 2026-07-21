@@ -7,6 +7,8 @@ const queries = {
     "SELECT gms.title, gms.developer, gms.price, gms.quantity FROM genres as gns INNER JOIN games AS gms ON gns.id = gms.genre_id WHERE gns.id = ($1);",
   updateGenreById:
     "UPDATE genres SET name = ($1), description = ($2) WHERE id = ($3);",
+  createGenre:
+    "INSERT INTO genres (name, description) VALUES (($1), ($2)) RETURNING id;",
 };
 
 const getAllGenres = async () => {
@@ -29,9 +31,16 @@ const updateGenreById = async (genreObject) => {
   await pool.query(queries.updateGenreById, [name, description, id]);
 };
 
+const createGenre = async (genreObject) => {
+  const { name, description } = genreObject;
+  const { rows } = await pool.query(queries.createGenre, [name, description]);
+  return rows[0];
+};
+
 module.exports = {
   getAllGenres,
   getGenreById,
   getGamesByGenreId,
   updateGenreById,
+  createGenre,
 };
