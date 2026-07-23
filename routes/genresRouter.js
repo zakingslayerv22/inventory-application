@@ -2,6 +2,7 @@ const { Router } = require("express");
 const genresRouter = Router();
 const controller = require("../controllers/genreController");
 
+genresRouter.post("/:id/delete", controller.deleteGenresWithGamesPost);
 genresRouter.post("/", controller.createGenrePost);
 genresRouter.get("/new", controller.createGenreGet);
 genresRouter.post("/:id/update", controller.updateGenrePost);
