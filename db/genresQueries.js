@@ -9,6 +9,8 @@ const queries = {
     "UPDATE genres SET name = ($1), description = ($2) WHERE id = ($3);",
   createGenre:
     "INSERT INTO genres (name, description) VALUES (($1), ($2)) RETURNING id;",
+  deleteGamesByGenreId: "DELETE FROM games WHERE genre_id = ($1)",
+  deleteGenreById: "DELETE FROM genres WHERE id = ($1)",
 };
 
 const getAllGenres = async () => {
@@ -37,10 +39,20 @@ const createGenre = async (genreObject) => {
   return rows[0];
 };
 
+const deleteGamesByGenreId = async (genreId) => {
+  await pool.query(queries.deleteGamesByGenreId, [genreId]);
+};
+
+const deleteGenreById = async (id) => {
+  await pool.query(queries.deleteGenreById, [id]);
+};
+
 module.exports = {
   getAllGenres,
   getGenreById,
   getGamesByGenreId,
   updateGenreById,
   createGenre,
+  deleteGamesByGenreId,
+  deleteGenreById,
 };
