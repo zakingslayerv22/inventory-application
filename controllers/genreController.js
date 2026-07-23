@@ -70,6 +70,13 @@ const createGenrePost = async (req, res) => {
   res.redirect(`/genres/${newGenre.id}`);
 };
 
+const deleteGenresWithGamesPost = async (req, res) => {
+  const { id } = req.params;
+  await db.deleteGamesByGenreId(id);
+  await db.deleteGenreById(id);
+  res.redirect("/genres");
+};
+
 module.exports = {
   displayGenresGet,
   displayGenreWithGamesGet,
@@ -77,4 +84,5 @@ module.exports = {
   updateGenrePost,
   createGenreGet,
   createGenrePost,
+  deleteGenresWithGamesPost,
 };
