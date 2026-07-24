@@ -1,12 +1,12 @@
 const db = require("../db/gamesQueries");
 
-const displayHomepageGamesGet = async (req, res) => {
-  const games = await db.getAllGames();
+const displayHomepageGet = async (req, res) => {
+  const games = await db.getNewestGames(6);
   res.render("index", {
     games,
     siteTitle: "Game Inventory",
-    pageTitle: "All Games",
+    pageTitle: "Latest Games",
   });
 };
 
-module.exports = { displayHomepageGamesGet };
+module.exports = { displayHomepageGet };
