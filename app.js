@@ -7,12 +7,14 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 const genresRouter = require("./routes/genresRouter");
+const homeRouter = require("./routes/homeRouter");
 
 const NotFoundError = require("./errors/NotFoundError");
 
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
+app.use("/", homeRouter);
 app.use("/genres", genresRouter);
 
 app.use((req, res, next) => {
