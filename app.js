@@ -8,6 +8,7 @@ app.set("view engine", "ejs");
 
 const genresRouter = require("./routes/genresRouter");
 const homeRouter = require("./routes/homeRouter");
+const gamesRouter = require("./routes/gamesRouter");
 
 const NotFoundError = require("./errors/NotFoundError");
 
@@ -16,6 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/", homeRouter);
 app.use("/genres", genresRouter);
+app.use("/games", gamesRouter);
 
 app.use((req, res, next) => {
   next(new NotFoundError("Not all those who wander are lost!"));
