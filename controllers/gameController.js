@@ -1,4 +1,5 @@
 const db = require("../db/gamesQueries");
+const genresQueries = require("../db/genresQueries");
 const NotFoundError = require("../errors/NotFoundError");
 
 const displayGameDetailsGet = async (req, res) => {
@@ -18,6 +19,25 @@ const displayGameDetailsGet = async (req, res) => {
   });
 };
 
+const showFormGet = async (req, res, next) => {
+  const { id } = req.params;
+  const existingGame = await db.getGameById(id);
+  if (!existingGame) {
+    return next(new NotFoundError("Game does not exist. Yet."));
+  }
+
+  const allGenres = await genresQueries.getAllGenres();
+  res.render("partials/form", {
+    pageTitle: "Edit Game",
+    itemType: "game",
+    action: "Update",
+    formActionSubmit: `/games/${existingGame.id}/update`,
+    game: existingGame,
+    allGenres,
+  });
+};
+
 module.exports = {
   displayGameDetailsGet,
+  showFormGet,
 };
