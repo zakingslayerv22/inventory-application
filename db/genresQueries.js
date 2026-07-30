@@ -4,7 +4,7 @@ const queries = {
   getAllGenres: "SELECT * FROM genres ORDER BY name ASC;",
   getGenreById: "SELECT * FROM genres WHERE id = ($1);",
   getGamesByGenre:
-    "SELECT gms.title, gms.developer, gms.price, gms.quantity FROM genres as gns INNER JOIN games AS gms ON gns.id = gms.genre_id WHERE gns.id = ($1);",
+    "SELECT gms.id, gms.title, gms.developer, gms.price, gms.quantity FROM genres as gns INNER JOIN games AS gms ON gns.id = gms.genre_id WHERE gns.id = ($1);",
   updateGenreById:
     "UPDATE genres SET name = ($1), description = ($2) WHERE id = ($3);",
   createGenre:
