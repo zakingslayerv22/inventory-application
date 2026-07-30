@@ -2,6 +2,8 @@ const { Router } = require("express");
 const gamesRouter = Router();
 const controller = require("../controllers/gameController");
 
+gamesRouter.post("/:id/update", controller.updateGamePost);
+gamesRouter.get("/:id/edit", controller.showFormGet);
 gamesRouter.get("/:id", controller.displayGameDetailsGet);
 
 module.exports = gamesRouter;
