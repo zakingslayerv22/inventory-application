@@ -16,6 +16,50 @@
         </label>
         <button><%= action %></button>
     </form>
+    <% } else if (itemType === "game") {%>
+    <form method="POST" action="<%= formActionSubmit %>">
+        <header class="form-header">
+            <h3><%= pageTitle %></h3>
+        </header>
+        <label for="title">Title
+            <input type="text" id="title" name="title" value="<%= game ? game.title : ''  %>" required>
+        </label>
+        <label for="description">Description
+            <textarea name="description" id="description" required><%= game ? game.description : ''  %></textarea>
+        </label>
+        <label for="developer">Developer
+            <input type="text" name="developer" id="developer" value="<%= game ? game.developer : ''  %>" required />
+        </label>
+        <label for="release_date">Release Date
+            <input type="date" name="release_date" id="release_date"
+                value="<%= game && game.release_date ? new Date(game.release_date).toISOString().split('T')[0] : ''  %>"
+                required />
+        </label>
+        <label for="price">Price
+            <input type="number" name="price" id="price" value="<%= game ? game.price : ''  %>" required />
+        </label>
+        <label for="quantity">Quantity
+            <input type="number" name="quantity" id="quantity" value="<%= game ? game.quantity : ''  %>" required />
+        </label>
+        </label>
+        <label for="genre_id">Genre
+            <select name="genre_id" id="genre_id">
+                <% if (game && Object.keys(game).length > 0) {%>
+                <% allGenres.forEach(genre => { %>
+                <option value="<%= genre.id %>" <%= genre.id === game.genre_id ? "selected" : "" %>>
+                    <%= genre.name %>
+                </option>
+                <% }) %>
+            </select>
+            <% } else {%>
+            <% allGenres.forEach(genre => { %>
+            <option value="" disabled selected hidden>Choose a genre</option>
+            <option value="<%= genre.id %>"><%= genre.name %></option>
+            <% }) %>
+            <% } %>
+        </label>
+        <button><%= action %></button>
+    </form>
     <% } %>
 </body>
 
