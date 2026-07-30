@@ -5,6 +5,8 @@
         <a href="/games/<%= game.id %>">
             <p><strong><%= game.title %></strong></p>
             <p><%= game.developer %></p>
+            <p><%= game.release_date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })  %>
+            </p>
             <p><%= game.price %></p>
             <p><%= game.quantity %></p>
         </a>
