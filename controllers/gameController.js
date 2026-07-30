@@ -1,16 +1,16 @@
-const db = require("../db/gamesQueries");
+const gamesQueries = require("../db/gamesQueries");
 const genresQueries = require("../db/genresQueries");
 const NotFoundError = require("../errors/NotFoundError");
 
 const displayGameDetailsGet = async (req, res) => {
   const { id } = req.params;
-  const game = await db.getGameById(id);
+  const game = await gamesQueries.getGameById(id);
 
   if (!game) {
     return next(new NotFoundError("Game does not exist. Yet."));
   }
 
-  const gameGenre = await db.getGenreByGameId(id);
+  const gameGenre = await gamesQueries.getGenreByGameId(id);
 
   res.render("games/gameDetails", {
     game,
@@ -21,7 +21,7 @@ const displayGameDetailsGet = async (req, res) => {
 
 const showFormGet = async (req, res, next) => {
   const { id } = req.params;
-  const existingGame = await db.getGameById(id);
+  const existingGame = await gamesQueries.getGameById(id);
   if (!existingGame) {
     return next(new NotFoundError("Game does not exist. Yet."));
   }
@@ -37,7 +37,40 @@ const showFormGet = async (req, res, next) => {
   });
 };
 
+const updateGamePost = async (req, res, next) => {
+  const { id } = req.params;
+  const existingGame = await gamesQueries.getGameById(id);
+
+  if (!existingGame) {
+    return next(new NotFoundError("Genre does not exist. Yet."));
+  }
+
+  const {
+    title,
+    description,
+    developer,
+    release_date,
+    price,
+    quantity,
+    genre_id,
+  } = req.body;
+
+  await gamesQueries.updateGameById({
+    title,
+    description,
+    developer,
+    release_date,
+    price,
+    quantity,
+    genre_id,
+    id,
+  });
+
+  res.redirect(`/games/${id}`);
+};
+
 module.exports = {
   displayGameDetailsGet,
   showFormGet,
+  updateGamePost,
 };
