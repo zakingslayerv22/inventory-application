@@ -2,6 +2,15 @@ const gamesQueries = require("../db/gamesQueries");
 const genresQueries = require("../db/genresQueries");
 const NotFoundError = require("../errors/NotFoundError");
 
+const displayAllGamesGet = async (req, res) => {
+  const games = await gamesQueries.getAllGames();
+  res.render("index", {
+    games,
+    siteTitle: "Game Inventory",
+    pageTitle: "All Games",
+  });
+};
+
 const displayGameDetailsGet = async (req, res) => {
   const { id } = req.params;
   const game = await gamesQueries.getGameById(id);
@@ -73,4 +82,5 @@ module.exports = {
   displayGameDetailsGet,
   showFormGet,
   updateGamePost,
+  displayAllGamesGet,
 };
