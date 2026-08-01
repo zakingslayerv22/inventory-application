@@ -5,5 +5,6 @@ const controller = require("../controllers/gameController");
 gamesRouter.post("/:id/update", controller.updateGamePost);
 gamesRouter.get("/:id/edit", controller.showFormGet);
 gamesRouter.get("/:id", controller.displayGameDetailsGet);
+gamesRouter.get("/", controller.displayAllGamesGet);
 
 module.exports = gamesRouter;
