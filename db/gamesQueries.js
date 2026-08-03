@@ -8,6 +8,8 @@ const queries = {
     "SELECT genres.name FROM games INNER JOIN genres ON games.genre_id = genres.id WHERE games.id = ($1)",
   updateGameById:
     "UPDATE games SET title = ($1), description = ($2), developer = ($3), release_date = ($4), price = ($5), quantity = ($6), genre_id = ($7) WHERE id = ($8);",
+  createGame:
+    "INSERT INTO games (title, description, developer, release_date, price, quantity, genre_id) VALUES (($1), ($2), ($3), ($4), ($5), ($6), ($7)) RETURNING id;",
 };
 
 const getAllGames = async () => {
@@ -54,10 +56,35 @@ const updateGameById = async (gameObject) => {
   ]);
 };
 
+const createGame = async (gameObject) => {
+  const {
+    title,
+    description,
+    developer,
+    release_date,
+    price,
+    quantity,
+    genre_id,
+  } = gameObject;
+
+  const { rows } = await pool.query(queries.createGame, [
+    title,
+    description,
+    developer,
+    release_date,
+    price,
+    quantity,
+    genre_id,
+  ]);
+
+  return rows[0];
+};
+
 module.exports = {
   getAllGames,
   getNewestGames,
   getGameById,
   getGenreByGameId,
   updateGameById,
+  createGame,
 };
