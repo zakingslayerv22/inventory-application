@@ -78,9 +78,23 @@ const updateGamePost = async (req, res, next) => {
   res.redirect(`/games/${id}`);
 };
 
+const createGameGet = async (req, res) => {
+  const allGenres = await genresQueries.getAllGenres();
+
+  res.render("partials/form", {
+    pageTitle: "Create Game",
+    itemType: "game",
+    action: "Create",
+    formActionSubmit: `/games`,
+    game: {},
+    allGenres,
+  });
+};
+
 module.exports = {
   displayGameDetailsGet,
   showFormGet,
   updateGamePost,
   displayAllGamesGet,
+  createGameGet,
 };
