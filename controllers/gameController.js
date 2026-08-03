@@ -4,7 +4,7 @@ const NotFoundError = require("../errors/NotFoundError");
 
 const displayAllGamesGet = async (req, res) => {
   const games = await gamesQueries.getAllGames();
-  res.render("index", {
+  res.render("games/index", {
     games,
     siteTitle: "Game Inventory",
     pageTitle: "All Games",
