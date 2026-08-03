@@ -44,19 +44,16 @@
         </label>
         <label for="genre_id">Genre
             <select name="genre_id" id="genre_id">
-                <% if (game && Object.keys(game).length > 0) {%>
+                <% if (!game || Object.keys(game).length === 0) {%>
+                <option value="" disabled selected hidden>Choose a genre</option>
+                <% } %>
+
                 <% allGenres.forEach(genre => { %>
                 <option value="<%= genre.id %>" <%= genre.id === game.genre_id ? "selected" : "" %>>
                     <%= genre.name %>
                 </option>
                 <% }) %>
             </select>
-            <% } else {%>
-            <% allGenres.forEach(genre => { %>
-            <option value="" disabled selected hidden>Choose a genre</option>
-            <option value="<%= genre.id %>"><%= genre.name %></option>
-            <% }) %>
-            <% } %>
         </label>
         <button><%= action %></button>
     </form>
