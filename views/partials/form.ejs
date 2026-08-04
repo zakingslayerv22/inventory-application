@@ -3,12 +3,13 @@
 <title><%= pageTitle %></title>
 
 <body>
+    <header class="form-header">
+        <h3><%= pageTitle %></h3>
+        <%- include("errors.ejs") %>
+    </header>
     <% if (itemType === "genre") {%>
     <form method="POST" action="<%= formActionSubmit %>">
-        <header class="form-header">
-            <h3><%= pageTitle %></h3>
-        </header>
-        <label for="author">Name
+        <label for="name">Name
             <input type="text" id="name" name="name" value="<%= genre ? genre.name : ''  %>" required>
         </label>
         <label for="description">Description
