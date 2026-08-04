@@ -34,7 +34,7 @@ const showFormGet = async (req, res, next) => {
     itemType: "genre",
     action: "Update",
     formActionSubmit: `/genres/${genre.id}/update`,
-    data: genre,
+    genre,
   });
 };
 
@@ -58,7 +58,7 @@ const createGenreGet = (req, res) => {
     itemType: "genre",
     action: "Create",
     formActionSubmit: `/genres`,
-    data: {},
+    genre: {},
   });
 };
 

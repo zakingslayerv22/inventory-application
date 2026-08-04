@@ -9,10 +9,10 @@
             <h3><%= pageTitle %></h3>
         </header>
         <label for="author">Name
-            <input type="text" id="name" name="name" value="<%= data ? data.name : ''  %>" required>
+            <input type="text" id="name" name="name" value="<%= genre ? genre.name : ''  %>" required>
         </label>
         <label for="description">Description
-            <textarea name="description" id="description" required><%= data ? data.description : ''  %></textarea>
+            <textarea name="description" id="description" required><%= genre ? genre.description : ''  %></textarea>
         </label>
         <button><%= action %></button>
     </form>
