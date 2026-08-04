@@ -10,6 +10,7 @@ const queries = {
     "UPDATE games SET title = ($1), description = ($2), developer = ($3), release_date = ($4), price = ($5), quantity = ($6), genre_id = ($7) WHERE id = ($8);",
   createGame:
     "INSERT INTO games (title, description, developer, release_date, price, quantity, genre_id) VALUES (($1), ($2), ($3), ($4), ($5), ($6), ($7)) RETURNING id;",
+  deleteGameById: "DELETE FROM games WHERE id = ($1)",
 };
 
 const getAllGames = async () => {
@@ -80,6 +81,10 @@ const createGame = async (gameObject) => {
   return rows[0];
 };
 
+const deleteGameById = async (id) => {
+  await pool.query(queries.deleteGameById, [id]);
+};
+
 module.exports = {
   getAllGames,
   getNewestGames,
@@ -87,4 +92,5 @@ module.exports = {
   getGenreByGameId,
   updateGameById,
   createGame,
+  deleteGameById,
 };
