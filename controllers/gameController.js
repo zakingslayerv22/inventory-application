@@ -115,6 +115,13 @@ const createGamePost = async (req, res) => {
   res.redirect(`/games/${newGame.id}`);
 };
 
+
+const deleteGamePost = async (req, res) => {
+  const { id } = req.params;
+  await gamesQueries.deleteGameById(id)
+  res.redirect("/games");
+};
+
 module.exports = {
   displayGameDetailsGet,
   showFormGet,
@@ -122,4 +129,5 @@ module.exports = {
   displayAllGamesGet,
   createGameGet,
   createGamePost,
+  deleteGamePost
 };
