@@ -91,10 +91,35 @@ const createGameGet = async (req, res) => {
   });
 };
 
+const createGamePost = async (req, res) => {
+  const {
+    title,
+    description,
+    developer,
+    release_date,
+    price,
+    quantity,
+    genre_id,
+  } = req.body;
+
+  const newGame = await gamesQueries.createGame({
+    title,
+    description,
+    developer,
+    release_date,
+    price,
+    quantity,
+    genre_id,
+  });
+
+  res.redirect(`/games/${newGame.id}`);
+};
+
 module.exports = {
   displayGameDetailsGet,
   showFormGet,
   updateGamePost,
   displayAllGamesGet,
   createGameGet,
+  createGamePost,
 };
