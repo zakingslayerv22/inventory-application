@@ -9,7 +9,7 @@ const validateUserInput = [
     .trim()
     .isLength({ min: 3, max: 30 })
     .withMessage(`Name ${lengthErr}`),
-  body("description", "Description must contain 1 to 200 characters")
+  body("description", "Description must contain 5 to 200 characters")
     .trim()
     .isLength({ min: 5, max: 200 }),
 ];
