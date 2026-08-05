@@ -2,6 +2,7 @@ const db = require("../db/genresQueries");
 const NotFoundError = require("../errors/NotFoundError");
 const { body, validationResult } = require("express-validator");
 
+const siteTitle = "Game Inventory";
 const lengthErr = "must contain 1 to 30 characters.";
 
 const validateUserInput = [
@@ -16,7 +17,7 @@ const validateUserInput = [
 
 const displayGenresGet = async (req, res) => {
   const genres = await db.getAllGenres();
-  res.render("genres/index", { genres, pageTitle: "All Genres" });
+  res.render("genres/index", { genres, siteTitle, pageTitle: "All Genres" });
 };
 
 const getGenreWithGames = async (id) => {
@@ -33,7 +34,12 @@ const displayGenreWithGamesGet = async (req, res, next) => {
     return next(new NotFoundError("Genre does not exist. Yet."));
   }
 
-  res.render("genres/genreDetails", { pageTitle: genre.name, genre, games });
+  res.render("genres/genreDetails", {
+    siteTitle,
+    pageTitle: `${genre.name} Details`,
+    genre,
+    games,
+  });
 };
 
 const showFormGet = async (req, res, next) => {
@@ -43,6 +49,7 @@ const showFormGet = async (req, res, next) => {
     return next(new NotFoundError("Genre does not exist. Yet."));
   }
   res.render("partials/form", {
+    siteTitle,
     pageTitle: "Edit Genre",
     itemType: "genre",
     action: "Update",
@@ -58,6 +65,7 @@ const updateGenrePost = async (req, res, next) => {
   if (!errors.isEmpty()) {
     console.log(errors.array());
     return res.status(400).render("partials/form", {
+      siteTitle,
       pageTitle: "Edit Genre",
       itemType: "genre",
       action: "Update",
@@ -81,6 +89,7 @@ const updateGenrePost = async (req, res, next) => {
 
 const createGenreGet = (req, res) => {
   res.render("partials/form", {
+    siteTitle,
     pageTitle: "Create Genre",
     itemType: "genre",
     action: "Create",
@@ -95,6 +104,7 @@ const createGenrePost = async (req, res) => {
   if (!errors.isEmpty()) {
     console.log(errors.array());
     return res.status(400).render("partials/form", {
+      siteTitle,
       pageTitle: "Create Genre",
       itemType: "genre",
       action: "Create",
