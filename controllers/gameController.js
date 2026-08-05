@@ -1,6 +1,37 @@
 const gamesQueries = require("../db/gamesQueries");
 const genresQueries = require("../db/genresQueries");
 const NotFoundError = require("../errors/NotFoundError");
+const { body, validationResult } = require("express-validator");
+
+const lengthErr = "must contain 1 to 30 characters.";
+
+const validateUserInput = [
+  body("title")
+    .trim()
+    .isLength({ min: 3, max: 30 })
+    .withMessage(`Name ${lengthErr}`),
+  body("description", "Description must contain 5 to 200 characters")
+    .trim()
+    .isLength({ min: 5, max: 200 }),
+  body("developer")
+    .trim()
+    .isLength({ min: 3, max: 30 })
+    .withMessage(`Developer ${lengthErr}`),
+  body("release_date")
+    .notEmpty()
+    .isISO8601()
+    .withMessage("Must be a valid ISO 8601 date format (YYYY-MM-DD)."),
+  body("price")
+    .notEmpty()
+    .isFloat({ min: 0.01, max: 2000.0 })
+    .withMessage("Price must be between 0.01 and 2000.")
+    .matches(/^\d+(\.\d{1,2})?$/)
+    .withMessage("Price cannot have more than 2 decimal places."),
+  body("quantity")
+    .notEmpty()
+    .isInt({ min: 1, max: 200 })
+    .withMessage("Quantity must be a whole number between 1 and 200."),
+];
 
 const displayAllGamesGet = async (req, res) => {
   const games = await gamesQueries.getAllGames();
@@ -48,6 +79,24 @@ const showFormGet = async (req, res, next) => {
 
 const updateGamePost = async (req, res, next) => {
   const { id } = req.params;
+
+  const allGenres = await genresQueries.getAllGenres();
+  console.log(id);
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    console.log(errors.array());
+    return res.status(400).render("partials/form", {
+      pageTitle: "Edit Game",
+      itemType: "game",
+      action: "Update",
+      formActionSubmit: `/games/${id}/update`,
+      game: req.body,
+      allGenres,
+      errors: errors.array(),
+    });
+  }
+
   const existingGame = await gamesQueries.getGameById(id);
 
   if (!existingGame) {
@@ -115,19 +164,18 @@ const createGamePost = async (req, res) => {
   res.redirect(`/games/${newGame.id}`);
 };
 
-
 const deleteGamePost = async (req, res) => {
   const { id } = req.params;
-  await gamesQueries.deleteGameById(id)
+  await gamesQueries.deleteGameById(id);
   res.redirect("/games");
 };
 
 module.exports = {
   displayGameDetailsGet,
   showFormGet,
-  updateGamePost,
+  updateGamePost: [validateUserInput, updateGamePost],
   displayAllGamesGet,
   createGameGet,
   createGamePost,
-  deleteGamePost
+  deleteGamePost,
 };
