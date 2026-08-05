@@ -141,6 +141,22 @@ const createGameGet = async (req, res) => {
 };
 
 const createGamePost = async (req, res) => {
+  const allGenres = await genresQueries.getAllGenres();
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    console.log(errors.array());
+    return res.status(400).render("partials/form", {
+      pageTitle: "Create Game",
+      itemType: "game",
+      action: "Create",
+      formActionSubmit: `/games`,
+      game: req.body,
+      allGenres,
+      errors: errors.array(),
+    });
+  }
+
   const {
     title,
     description,
@@ -176,6 +192,6 @@ module.exports = {
   updateGamePost: [validateUserInput, updateGamePost],
   displayAllGamesGet,
   createGameGet,
-  createGamePost,
+  createGamePost: [validateUserInput, createGamePost],
   deleteGamePost,
 };
