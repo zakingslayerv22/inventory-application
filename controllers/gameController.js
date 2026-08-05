@@ -3,6 +3,7 @@ const genresQueries = require("../db/genresQueries");
 const NotFoundError = require("../errors/NotFoundError");
 const { body, validationResult } = require("express-validator");
 
+const siteTitle = "Game Inventory";
 const lengthErr = "must contain 1 to 30 characters.";
 
 const validateUserInput = [
@@ -37,7 +38,7 @@ const displayAllGamesGet = async (req, res) => {
   const games = await gamesQueries.getAllGames();
   res.render("games/index", {
     games,
-    siteTitle: "Game Inventory",
+    siteTitle,
     pageTitle: "All Games",
   });
 };
@@ -55,7 +56,8 @@ const displayGameDetailsGet = async (req, res) => {
   res.render("games/gameDetails", {
     game,
     gameGenre,
-    siteTitle: "Game Inventory",
+    siteTitle,
+    pageTitle: `${game.title} Details`,
   });
 };
 
@@ -68,6 +70,7 @@ const showFormGet = async (req, res, next) => {
 
   const allGenres = await genresQueries.getAllGenres();
   res.render("partials/form", {
+    siteTitle,
     pageTitle: "Edit Game",
     itemType: "game",
     action: "Update",
@@ -87,6 +90,7 @@ const updateGamePost = async (req, res, next) => {
   if (!errors.isEmpty()) {
     console.log(errors.array());
     return res.status(400).render("partials/form", {
+      siteTitle,
       pageTitle: "Edit Game",
       itemType: "game",
       action: "Update",
@@ -131,6 +135,7 @@ const createGameGet = async (req, res) => {
   const allGenres = await genresQueries.getAllGenres();
 
   res.render("partials/form", {
+    siteTitle,
     pageTitle: "Create Game",
     itemType: "game",
     action: "Create",
@@ -147,6 +152,7 @@ const createGamePost = async (req, res) => {
   if (!errors.isEmpty()) {
     console.log(errors.array());
     return res.status(400).render("partials/form", {
+      siteTitle,
       pageTitle: "Create Game",
       itemType: "game",
       action: "Create",
