@@ -90,6 +90,20 @@ const createGenreGet = (req, res) => {
 };
 
 const createGenrePost = async (req, res) => {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    console.log(errors.array());
+    return res.status(400).render("partials/form", {
+      pageTitle: "Create Genre",
+      itemType: "genre",
+      action: "Create",
+      formActionSubmit: `/genres`,
+      genre: req.body,
+      errors: errors.array(),
+    });
+  }
+
   const { name, description } = req.body;
 
   const newGenre = await db.createGenre({ name, description });
@@ -110,6 +124,6 @@ module.exports = {
   showFormGet,
   updateGenrePost: [validateUserInput, updateGenrePost],
   createGenreGet,
-  createGenrePost,
+  createGenrePost: [validateUserInput, createGenrePost],
   deleteGenresWithGamesPost,
 };
