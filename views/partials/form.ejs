@@ -19,11 +19,8 @@
     </form>
     <% } else if (itemType === "game") {%>
     <form method="POST" action="<%= formActionSubmit %>">
-        <header class="form-header">
-            <h3><%= pageTitle %></h3>
-        </header>
         <label for="title">Title
-            <input type="text" id="title" name="title" value="<%= game ? game.title : ''  %>" required>
+            <input type="text" id="title" name="title" value="<%= game ? game.title : ''  %>">
         </label>
         <label for="description">Description
             <textarea name="description" id="description" required><%= game ? game.description : ''  %></textarea>
@@ -37,14 +34,14 @@
                 required />
         </label>
         <label for="price">Price
-            <input type="number" name="price" id="price" value="<%= game ? game.price : ''  %>" required />
+            <input type="number" name="price" id="price" step=".01" value="<%= game ? game.price : ''  %>" required />
         </label>
         <label for="quantity">Quantity
             <input type="number" name="quantity" id="quantity" value="<%= game ? game.quantity : ''  %>" required />
         </label>
         </label>
         <label for="genre_id">Genre
-            <select name="genre_id" id="genre_id">
+            <select name="genre_id" id="genre_id" required>
                 <% if (!game || Object.keys(game).length === 0) {%>
                 <option value="" disabled selected hidden>Choose a genre</option>
                 <% } %>
