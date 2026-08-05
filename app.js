@@ -12,6 +12,8 @@ const gamesRouter = require("./routes/gamesRouter");
 
 const NotFoundError = require("./errors/NotFoundError");
 
+const siteTitle = "Game Inventory";
+
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
@@ -27,6 +29,7 @@ app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;
 
   res.status(statusCode).render("404", {
+    siteTitle,
     pageTitle: statusCode === 404 ? "404 - Not Found" : "500 - Server Error",
     errorMessage: err.message || "An unexpected error occured.",
   });
