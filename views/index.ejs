@@ -3,15 +3,7 @@
 <%- include('./partials/head.ejs') %>
 
 <body>
-    <header>
-        <h1><a href="/"><%= siteTitle %></a></h2>
-            <nav>
-                <ul>
-                    <li><a href="/genres">Genres</a></li>
-                    <li><a href="/games">Games</a></li>
-                </ul>
-            </nav>
-    </header>
+    <%- include('./partials/header.ejs') %>
     <p><%= pageTitle %> </p>
     <a href="/games/new" class="btn">Create Game</a>
     <%- include('./partials/gameList.ejs') %>
