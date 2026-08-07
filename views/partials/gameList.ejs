@@ -1,18 +1,22 @@
-<% if (locals.games && games.length > 0){ %>
-<% games.forEach((game) => { %>
 <div class="games-container">
+    <% if (locals.allGames && allGames.length > 0){ %>
+    <% allGames.forEach((game) => { %>
+
     <div class="game-card">
         <a href="/games/<%= game.id %>">
-            <p><strong><%= game.title %></strong></p>
-            <p><%= game.developer %></p>
-            <p><%= game.release_date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })  %>
+            <p class="game-title"><strong><%= game.title %></strong></p>
+            <p class="game-developer"><%= game.developer %></p>
+            <p class="game-genre"><%= game.genreName %></p>
+            <p class="game-release-date">
+                Released:
+                <%= game.release_date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })  %>
             </p>
-            <p><%= game.price %></p>
-            <p><%= game.quantity %></p>
+            <p class="game-price">$<%= game.price %></p>
+            <p class="game-quantity"><%= game.quantity %> copies</p>
         </a>
     </div>
+    <% }) %>
+    <% } else {%>
+    <p>No games added yet. Add a new game.</p>
+    <% } %>
 </div>
-<% }) %>
-<% } else {%>
-<p>No games added yet. Add a new game.</p>
-<% } %>
