@@ -36,8 +36,15 @@ const validateUserInput = [
 
 const displayAllGamesGet = async (req, res) => {
   const games = await gamesQueries.getAllGames();
+  const promises = games.map(async (game) => {
+    const genreName = await gamesQueries.getGenreByGameId(game.id);
+    return { ...game, genreName };
+  });
+
+  const gamesAndGenres = await Promise.all(promises);
+
   res.render("games/index", {
-    games,
+    allGames: gamesAndGenres,
     siteTitle,
     pageTitle: "All Games",
   });
