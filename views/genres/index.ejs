@@ -5,8 +5,8 @@
 <body>
     <%- include('../partials/header.ejs') %>
     <h2><%= pageTitle %></h2>
+    <a href="/genres/new" class="btn">Create Genre</a>
     <div class="genres-container">
-        <a href="/genres/new" class="btn">Create Genre</a>
         <% if (locals.genres){ %>
         <% genres.forEach((genre) => { %>
         <div class="genre-card">
