@@ -38,7 +38,7 @@ const displayGenreWithGamesGet = async (req, res, next) => {
     siteTitle,
     pageTitle: `${genre.name} Details`,
     genre,
-    games,
+    allGames: games,
   });
 };
 
